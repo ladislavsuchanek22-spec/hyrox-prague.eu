@@ -2,6 +2,11 @@
 # Po změně textu v index.html uprav i klíč tady a spusť: python3 tools/build_i18n.py
 
 T = {
+"Jsi v Praze?": ("Visiting Prague?", "Jesteś w Pradze?", "Du bist in Prag?"),
+"HYROX trénink v Praze": ("Train HYROX in Prague", "Trening HYROX w Pradze", "HYROX-Training in Prag"),
+"Tréninky v hotelovém gymu": ("Hotel gym workouts", "Treningi w hotelowej siłowni", "Workouts im Hotel-Gym"),
+"Závody blízko Prahy": ("Races near Prague", "Zawody blisko Pragi", "Rennen nahe Prag"),
+"průvodce": ("guide", "przewodnik", "Guide"),
 # ---------- PRŮVODCE STANICEMI
 "PDF zdarma · 64 stran": ("Free PDF · 64 pages", "Darmowy PDF · 64 strony", "Gratis-PDF · 64 Seiten"),
 "Průvodce všemi": ("The guide to all", "Przewodnik po wszystkich", "Der Guide zu allen"),
@@ -89,10 +94,10 @@ T = {
 "HYROX programy a ceny": ("HYROX programs & pricing", "Programy HYROX i ceny", "HYROX-Programme & Preise"),
 "Vyber si,": ("Pick how", "Wybierz,", "Wähl aus,"),
 "jak makat.": ("you train.", "jak trenujesz.", "wie du trainierst."),
-"Tři cesty. Klikni na tu, která ti sedí, a uvidíš ceny.": (
-  "Three ways to work together. Tap the one that fits and see the prices.",
-  "Trzy drogi. Kliknij tę, która ci pasuje, i zobacz ceny.",
-  "Drei Wege. Klick auf den, der zu dir passt, und sieh dir die Preise an."),
+"Dvě cesty. Klikni na tu, která ti sedí, a uvidíš ceny.": (
+  "Two ways to work together. Tap the one that fits and see the prices.",
+  "Dwie drogi. Kliknij tę, która ci pasuje, i zobacz ceny.",
+  "Zwei Wege. Klick auf den, der zu dir passt, und sieh dir die Preise an."),
 "Typ spolupráce": ("Type of coaching", "Rodzaj współpracy", "Art der Zusammenarbeit"),
 "Plán na telefonu, trénuješ kdekoliv": ("Plan on your phone, train anywhere", "Plan w telefonie, trenujesz gdziekolwiek", "Plan aufs Handy, trainieren wo du willst"),
 "Trénink 1:1 a konzultace": ("1:1 training and consultations", "Trening 1:1 i konsultacje", "1:1-Training und Beratung"),
@@ -359,10 +364,10 @@ T = {
   "HYROX-Training in Prag und online. Wir trainieren, starten bei Rennen und leiten Gruppenkurse in den Form Factory Clubs."),
 "Weby STR2G": ("STR2G websites", "Strony STR2G", "STR2G-Websites"),
 "HYROX tréninky v Praze, Brně a Ostravě": ("HYROX classes in Prague, Brno and Ostrava", "Treningi HYROX w Pradze, Brnie i Ostrawie", "HYROX-Training in Prag, Brno und Ostrava"),
-"Závod · 23. 1. 2027": ("Race · 23 Jan 2027", "Zawody · 23.1.2027", "Wettkampf · 23.1.2027"),
+"Závod · Praha 23. 1. · Brno 24. 1. 2027": ("Race · Prague 23 Jan · Brno 24 Jan 2027", "Zawody · Praga 23.1. · Brno 24.1.2027", "Wettkampf · Prag 23.1. · Brno 24.1.2027"),
 "Osobní trénink, výživa a masáže": ("Personal training, nutrition &amp; massage", "Trening personalny, dieta i masaże", "Personal Training, Ernährung &amp; Massage"),
 "Nejbližší závod:": ("Next race:", "Najbliższe zawody:", "Nächster Wettkampf:"),
-"Form Factory Games, 23. 1. 2027, Praha": ("Form Factory Games, 23 Jan 2027, Prague", "Form Factory Games, 23.1.2027, Praga", "Form Factory Games, 23.1.2027, Prag"),
+"Form Factory Hybrid Games, Praha 23. 1. a Brno 24. 1. 2027": ("Form Factory Hybrid Games, Prague 23 Jan and Brno 24 Jan 2027", "Form Factory Hybrid Games, Praga 23.1. i Brno 24.1.2027", "Form Factory Hybrid Games, Prag 23.1. und Brno 24.1.2027"),
 
 # ---------- TEST PŘIPRAVENOSTI (texty kvízu jsou v js/ready.js)
 "Test připravenosti na HYROX": ("HYROX readiness check", "Test gotowości do HYROX", "HYROX Readiness-Check"),

@@ -18,6 +18,19 @@
   status = 301
   force = true
 
+# Česká verze vypnutá 26. 12. 2026: pro český trh je ladislavsuchanek.cz
+[[redirects]]
+  from = "/cs/*"
+  to = "https://www.ladislavsuchanek.cz/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cs"
+  to = "https://www.ladislavsuchanek.cz/"
+  status = 301
+  force = true
+
 # České podstránky a blog sloučené do ladislavsuchanek.cz a str2g.com (bez kanibalizace klíčových slov)
 [[redirects]]
   from = "/hyrox-trener-praha/*"

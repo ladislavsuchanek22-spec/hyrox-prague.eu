@@ -40,7 +40,7 @@ XLINKS = {
     "https://str2g.com/cs/": {"en": "https://str2g.com/", "pl": "https://str2g.com/pl/", "de": "https://str2g.com/de/"},
     "https://str2g.com/cs/pruvodce-stanicemi/": {"en": "https://str2g.com/station-guide/", "pl": "https://str2g.com/station-guide/", "de": "https://str2g.com/station-guide/"},
     "https://hyroxtrainingclub.cz/": {"en": "https://hyroxtrainingclub.cz/en/", "pl": "https://hyroxtrainingclub.cz/pl/", "de": "https://hyroxtrainingclub.cz/de/"},
-    "https://formfactorygames.cz/": {"en": "https://formfactorygames.cz/en/", "pl": "https://formfactorygames.cz/pl/", "de": "https://formfactorygames.cz/de/"},
+    "https://formfactorygames.cz/": {"en": "https://formfactorygames.cz/en/", "pl": "https://formfactorygames.cz/en/", "de": "https://formfactorygames.cz/en/"},
     "https://riahrusovska.cz/": {"en": "https://riahrusovska.cz/en/", "pl": "https://riahrusovska.cz/en/", "de": "https://riahrusovska.cz/en/"},
     "https://strongertogether.cz/": {"en": "https://strongertogether.cz/en/", "pl": "https://strongertogether.cz/en/", "de": "https://strongertogether.cz/en/"},
     "https://xenomczech.cz/": {"en": "https://xenomczech.cz/en/", "pl": "https://xenomczech.cz/en/", "de": "https://xenomczech.cz/en/"},
@@ -145,7 +145,7 @@ def check(html, code):
     return sorted(set(leftovers))
 
 
-SITEMAP_LANGS = ["en", "cs", "pl", "de"]
+SITEMAP_LANGS = ["en", "pl", "de"]
 
 
 def write_sitemaps(extra=()):
@@ -162,10 +162,8 @@ def write_sitemaps(extra=()):
 def main():
     full = (ROOT / "tools" / "index.cs.html").read_text(encoding="utf-8")
     # čeština: bez anglických bloků, beze změn textu
-    cs = re.sub(r"<!--en-only-->.*?<!--/en-only-->", "", full, flags=re.S)
-    (ROOT / "cs").mkdir(exist_ok=True)
-    (ROOT / "cs" / "index.html").write_text(cs, encoding="utf-8")
-    print("[cs] zapsáno cs/index.html")
+    # čeština vypnutá 26. 12. 2026: /cs/* přesměrovává netlify.toml na ladislavsuchanek.cz
+    # (český trh má ladislavsuchanek.cz, hyrox-prague.eu míří na zahraniční sportovce v Praze)
     # bloky jen pro češtinu (odkazy na české podstránky a blog)
     src = re.sub(r"<!--cz-only-->.*?<!--/cz-only-->", "", full, flags=re.S)
     failed = False

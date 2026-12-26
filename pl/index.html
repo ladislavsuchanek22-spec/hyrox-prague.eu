@@ -11,7 +11,6 @@
 <meta name="seznam-wmt" content="CqGIlIYkt1ooQ7RlLLZDhnXTayLAGX3V" />
 <meta name="seznam-wmt" content="YPHopsFryg4sD9NTuVd0NeS34jehQiD2" />
 <link rel="canonical" href="https://hyrox-prague.eu/pl/">
-<link rel="alternate" hreflang="cs" href="https://hyrox-prague.eu/cs/">
 <link rel="alternate" hreflang="en" href="https://hyrox-prague.eu/">
 <link rel="alternate" hreflang="pl" href="https://hyrox-prague.eu/pl/">
 <link rel="alternate" hreflang="de" href="https://hyrox-prague.eu/de/">
@@ -165,7 +164,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;backgroun
 @media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* OFFER: quick picker + tabs */
-.picker{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.picker{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
 .pick{position:relative;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:20px 22px;text-align:left;cursor:pointer;border:1px solid var(--line);background-color:var(--panel);color:var(--fg);font:inherit;overflow:hidden;isolation:isolate;transition:border-color .2s}
 .pick::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,5,5,.15) 10%,rgba(5,5,5,.93) 85%)}
 .pick.pat{background-image:repeating-linear-gradient(135deg,rgba(201,169,80,.07) 0 2px,transparent 2px 16px)}
@@ -443,11 +442,10 @@ footer{padding-block:clamp(48px,6vw,72px) 32px;background:var(--panel)}
               <a href="#kluby"><span>HYROX Training Club</span><span>3 miasta</span></a>
             </div>
             <div class="mega-col">
-              <h4>Odżywianie i regeneracja</h4>
-              <a href="#nabidka" data-tab="vyziva"><span>Indywidualny plan żywieniowy</span><span>2 200 CZK</span></a>
-              <a href="#nabidka" data-tab="vyziva"><span>Coaching żywieniowy</span><span>3 500 CZK/mies.</span></a>
-              <a href="#nabidka" data-tab="vyziva"><span>90-dniowa przemiana online</span><span>7 500 CZK</span></a>
-              <a href="#nabidka" data-tab="vyziva"><span>Masaż sportowy</span><span>szczegóły</span></a>
+              <h4>Jesteś w Pradze?</h4>
+              <a href="/train-hyrox-in-prague/"><span>Trening HYROX w Pradze</span><span>przewodnik</span></a>
+              <a href="/hyrox-hotel-gym-workouts/"><span>Treningi w hotelowej siłowni</span><span>przewodnik</span></a>
+              <a href="/hyrox-races-near-prague/"><span>Zawody blisko Pragi</span><span>przewodnik</span></a>
             </div>
             <a class="mega-feature bgph ph-lunge" href="#prihlaska">
               <b>Nie wiesz, co wybrać?</b>
@@ -463,7 +461,7 @@ footer{padding-block:clamp(48px,6vw,72px) 32px;background:var(--panel)}
       <li class="m-cta"><a class="btn" href="#prihlaska">Zaczynam</a></li>
     </ul>
     <div class="nav-cta">
-      <nav class="lang" aria-label="Język"><a href="/cs/" hreflang="cs" lang="cs">CZ</a><a href="/" hreflang="en" lang="en">EN</a><a href="/pl/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/de/" hreflang="de" lang="de">DE</a></nav>
+      <nav class="lang" aria-label="Język"><a href="/" hreflang="en" lang="en">EN</a><a href="/pl/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/de/" hreflang="de" lang="de">DE</a></nav>
       <a class="btn" href="#prihlaska">Zaczynam</a>
       <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
@@ -507,7 +505,7 @@ footer{padding-block:clamp(48px,6vw,72px) 32px;background:var(--panel)}
       <div class="shead">
         <span class="no">01</span>
         <div><div class="eyebrow">Programy HYROX i ceny</div><h2 style="margin-top:10px">Wybierz, <span class="hl">jak trenujesz.</span></h2></div>
-        <p>Trzy drogi. Kliknij tę, która ci pasuje, i zobacz ceny.</p>
+        <p>Dwie drogi. Kliknij tę, która ci pasuje, i zobacz ceny.</p>
       </div>
 
       <div class="picker" role="tablist" aria-label="Rodzaj współpracy">
@@ -516,9 +514,6 @@ footer{padding-block:clamp(48px,6vw,72px) 32px;background:var(--panel)}
         </button>
         <button class="pick bgph ph-finish" role="tab" id="tab-osobne" aria-controls="p-osobne" aria-selected="false" data-tab="osobne" style="background-position:60% 30%">
           <svg class="ic"><use href="#i-user"/></svg><b>Na miejscu w Pradze</b><small>Trening 1:1 i konsultacje</small>
-        </button>
-        <button class="pick pat" role="tab" id="tab-vyziva" aria-controls="p-vyziva" aria-selected="false" data-tab="vyziva">
-          <svg class="ic"><use href="#i-leaf"/></svg><b>Odżywianie i regeneracja</b><small>Jedzenie, masaże, przemiana</small>
         </button>
       </div>
 
@@ -572,16 +567,6 @@ footer{padding-block:clamp(48px,6vw,72px) 32px;background:var(--panel)}
         </div>
       </div>
 
-      <!-- vyziva -->
-      <div class="panel" role="tabpanel" id="p-vyziva" aria-labelledby="tab-vyziva" hidden>
-        <div class="panel-intro"><h3>Odżywianie i regeneracja</h3><p>Jedzenie pod wynik, nie drastyczne diety. I ciało, które wytrzyma cały sezon.</p></div>
-        <div class="items">
-          <a class="item" href="https://www.ladislavsuchanek.cz/l/pl-vyzivovy-coaching/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-plan"/></svg><b>Indywidualny plan żywieniowy</b><p>Na podstawie ankiety, 2 bezpłatne poprawki, gwarancja zwrotu pieniędzy.</p><span class="p">2 200 CZK<small>jednorazowo</small></span></a>
-          <a class="item" href="https://www.ladislavsuchanek.cz/l/pl-vyzivovy-coaching/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-leaf"/></svg><b>Coaching żywieniowy</b><p>Stałe prowadzenie, korekty według wyników, suplementacja.</p><span class="p">3 500 CZK<small>/ miesiąc</small></span></a>
-          <a class="item" href="#prihlaska"><svg class="ic"><use href="#i-target"/></svg><b>90-dniowa przemiana</b><p>Online. Trening, odżywianie i plan żywieniowy na 90 dni.</p><span class="p">7 500 CZK<small>90 dni</small></span></a>
-          <a class="item" href="#prihlaska"><svg class="ic"><use href="#i-hand"/></svg><b>Masaż sportowy</b><p>Regeneracja po wysiłku i przygotowanie przed startem.</p><span class="p">→<small>szczegóły</small></span></a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -684,7 +669,7 @@ footer{padding-block:clamp(48px,6vw,72px) 32px;background:var(--panel)}
             <div class="city"><b>Online</b><span>gdziekolwiek na świecie</span></div>
           </div>
           <a class="btn ghost" href="https://hyroxtrainingclub.cz/pl/" target="_blank" rel="noopener" style="align-self:flex-start">Grafik i zapisy do klubu</a>
-          <p class="also" style="margin-top:0">Najbliższe zawody: <a href="https://formfactorygames.cz/pl/" target="_blank" rel="noopener">Form Factory Games, 23.1.2027, Praga</a></p>
+          <p class="also" style="margin-top:0">Najbliższe zawody: <a href="https://formfactorygames.cz/en/" target="_blank" rel="noopener">Form Factory Hybrid Games, Praga 23.1. i Brno 24.1.2027</a></p>
         </div>
       </div>
     </div>
@@ -789,7 +774,7 @@ footer{padding-block:clamp(48px,6vw,72px) 32px;background:var(--panel)}
       <nav class="fcol fwide" aria-label="Strony STR2G"><p class="fh">Strony STR2G</p><ul>
         <li><a href="https://str2g.com/pl/" target="_blank" rel="noopener">STR2G Online<small>Programy HYROX online</small></a></li>
         <li><a href="https://hyroxtrainingclub.cz/pl/" target="_blank" rel="noopener">HYROX Training Club<small>Treningi HYROX w Pradze, Brnie i Ostrawie</small></a></li>
-        <li><a href="https://formfactorygames.cz/pl/" target="_blank" rel="noopener">Form Factory Games<small>Zawody · 23.1.2027</small></a></li>
+        <li><a href="https://formfactorygames.cz/en/" target="_blank" rel="noopener">Form Factory Hybrid Games<small>Zawody · Praga 23.1. · Brno 24.1.2027</small></a></li>
         <li><a href="https://www.ladislavsuchanek.cz/pl/" target="_blank" rel="noopener">Ladislav Suchánek<small>Trening personalny, dieta i masaże</small></a></li>
         <li><a href="https://riahrusovska.cz/en/" target="_blank" rel="noopener">Ria Suchánek Hrušovská<small>Coaching mentalny dla sportowców</small></a></li>
         <li><a href="https://strongertogether.cz/en/" target="_blank" rel="noopener">Stronger Together<small>Láďa i Ria – wszystkie nasze projekty</small></a></li>
@@ -797,9 +782,9 @@ footer{padding-block:clamp(48px,6vw,72px) 32px;background:var(--panel)}
       </ul></nav>
       <nav class="fcol" aria-label="Partnerzy"><p class="fh">Partnerzy</p><ul>
         <li><a href="https://www.formfactory.cz" target="_blank" rel="noopener">Form Factory</a></li>
-        <li><a href="https://www.amazfit.cz" target="_blank" rel="noopener">Amazfit</a></li>
-        <li><a href="https://www.shockz.cz" target="_blank" rel="noopener">Shokz</a></li>
-        <li><a href="https://www.insidefit.cz" target="_blank" rel="noopener">InsideFit</a></li>
+        <li><a href="https://cz.pg.com/" target="_blank" rel="noopener">Gillette Clear Gel</a></li>
+        <li><a href="https://www.insidefit.cz" target="_blank" rel="noopener">Insidefit</a></li>
+        <li><a href="https://www.iontmax.com/" target="_blank" rel="noopener">iontmax</a></li>
       </ul></nav>
     </div>
     <div class="legal"><span>© 2026 Ladislav Suchánek · STR2G HYROX · Nr rej. 73562769</span><span><a href="https://www.ladislavsuchanek.cz/pl/polityka-prywatnosci/" target="_blank" rel="noopener">Prywatność</a> · <a href="#" onclick="if(window.hpCookieSettings)hpCookieSettings();return false">Ustawienia cookie</a></span></div>
