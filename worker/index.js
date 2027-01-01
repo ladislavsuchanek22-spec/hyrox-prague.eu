@@ -1,5 +1,5 @@
 // hyrox-prague.eu na Cloudflare Workers: statické soubory + pravidla převzatá z netlify.toml
-// + přihláška (formulář "prihlaska") do společné databáze všech webů.
+// + přihláška (formulář "prihlaska") do společné databáze všech webů a e-maily přes Resend.
 // Nasazuje GitHub Action .github/workflows/deploy.yml po každém pushi do main.
 import { handlePrihlaska } from "./sber.js";
 
@@ -38,7 +38,7 @@ async function notFound(env, req) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
 
     // www -> hlavní doména
@@ -48,7 +48,7 @@ export default {
     }
 
     // Přihláška: formulář posílá POST na "/" (stejně jako dřív na Netlify); /api/sber jako záložní adresa
-    if (req.method === "POST" && (url.pathname === "/" || url.pathname === "/api/sber")) return handlePrihlaska(req, env);
+    if (req.method === "POST" && (url.pathname === "/" || url.pathname === "/api/sber")) return handlePrihlaska(req, env, ctx);
 
     // Zdrojáky a Gillette (zatím nepublikovat) nikdy napřímo
     if (/^\/(netlify|worker|tools|gillette)(\/|$)/.test(url.pathname)) return notFound(env, req);

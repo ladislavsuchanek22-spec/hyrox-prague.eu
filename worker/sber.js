@@ -2,6 +2,8 @@
 // Sloupce a hodnoty stejně jako dřív přes Netlify (Worker sber-webu): formulář "Přihláška", psat "ano".
 // Odtud úloha „Weby – přihlášky z Cloudflare do tabulky“ přepíše přihlášku do Google tabulky a do CRM.
 // Popis celého toku: projekt WEBOVE PREZENTACE, dokument claude/sber-prihlasek.md
+import { sendEmails } from "./emails.js";
+
 const WEB = "hyrox-prague.eu";
 const t = (v, n = 300) => (v == null ? "" : String(v).trim().slice(0, n));
 const SOUHLAS = {
@@ -15,7 +17,7 @@ const SKIP = ["name", "email", "bot-field", "form-name", "lang"];
 const json = (b, s = 200) =>
   new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 
-export async function handlePrihlaska(req, env) {
+export async function handlePrihlaska(req, env, ctx) {
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
   let d = {};
   try {
@@ -55,5 +57,8 @@ export async function handlePrihlaska(req, env) {
     now.toISOString(), WEB, "Přihláška", jmeno, email, "", t(zajem), jazyk, stranka, ref, t(kampan),
     "", SOUHLAS[jazyk] || SOUHLAS.EN, "ano", JSON.stringify(data).slice(0, 8000), "cf-" + crypto.randomUUID()
   ).run();
+
+  // E-maily (upozornění Láďovi + potvrzení odesílateli) až po odpovědi, ať formulář nečeká
+  ctx.waitUntil(sendEmails(env, { name: jmeno, email, plan: d.plan, race: d.race, goal: d.goal, lang: t(d.lang || "en", 2).toLowerCase() }, now.toISOString()).catch((e) => console.error("e-maily", e)));
   return json({ ok: true });
 }
