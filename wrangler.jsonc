@@ -1,0 +1,17 @@
+{
+  // hyrox-prague.eu: statický web na Cloudflare Workers. Nasazuje GitHub Action .github/workflows/deploy.yml
+  "name": "hyrox-prague",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Společná databáze pro přihlášky a formuláře ze všech webů
+  "d1_databases": [{ "binding": "SBER", "database_name": "prihlasky-vsechny-weby", "database_id": "ce31bba5-0f5c-4677-bab1-51213857054f" }],
+  "workers_dev": true,
+  "preview_urls": true
+}

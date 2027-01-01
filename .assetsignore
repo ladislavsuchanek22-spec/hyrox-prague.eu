@@ -1,0 +1,16 @@
+.git
+.github
+netlify
+worker
+tools
+node_modules
+netlify.toml
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
+.gitignore
+.assetsignore
+.wrangler
+__pycache__
+/*.png

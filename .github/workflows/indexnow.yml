@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - name: Počkat na Netlify deploy
+      - name: Počkat na nasazení webu
         run: sleep 120
       - name: Odeslat změněné stránky
         env:

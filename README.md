@@ -1,13 +1,15 @@
 # hyrox-prague.eu
 
-Web STR2G HYROX · Ladislav Suchánek. Statický web hostovaný na Netlify.
+Web STR2G HYROX · Ladislav Suchánek. Statický web na Cloudflare Workers (Worker `hyrox-prague`), dokud se nepřepne doména, běží souběžně i na Netlify.
 
 - `index.html`: celá stránka
 - `img/`: fotky
-- `netlify.toml`: přesměrování a cache
-- Formulář `prihlaska` běží přes Netlify Forms.
+- `worker/index.js`: přesměrování, zabezpečení a cache (převzato z `netlify.toml`)
+- `worker/sber.js`: formulář `prihlaska` → společná databáze D1 `prihlasky-vsechny-weby` → Google tabulka → CRM
+- `wrangler.jsonc`, `.assetsignore`: nastavení Workeru (co se nepublikuje)
+- `netlify.toml`, `netlify/`: stará verze na Netlify, smazat po přepnutí domény
 
-Každý push do větve `main` se automaticky nasadí na hyrox-prague.eu.
+Každý push do větve `main` nasadí web na Cloudflare (GitHub Action `Nasazení Cloudflare`, secret `CLOUDFLARE_API_TOKEN`).
 
 ## Jazykové verze (EN / CZ / PL / DE)
 
