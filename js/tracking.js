@@ -5,6 +5,7 @@
 (function () {
   var T = {
     metaPixelId:  '1985583982135119',          // Meta pixel „HYROX Prague – hyrox-prague.eu“
+    metaSharedId: '1343098769871797',          // společný pixel všech webů „Pixel firmy Ladislav Suchanek“
     ga4Id:        'G-YPQE7670E3',              // GA4 služba „HYROX Prague – hyrox-prague.eu“
     adsId:        'AW-11061084387',            // Google Ads 402-723-4713
     adsBuyLabel:  'u3UmCNGp1Z8dEOOBq5op',      // konverze „HYROX Prague – Klik na koupit“
@@ -41,6 +42,7 @@
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', T.metaPixelId);
+    fbq('init', T.metaSharedId); // události jdou do obou pixelů
     fbq('track', 'PageView');
   }
 
